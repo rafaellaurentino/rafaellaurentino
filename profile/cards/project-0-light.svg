@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="236" viewBox="0 0 630 236" role="img" aria-label="Project energy-consumption-monitoring: End-to-end Python and PostgreSQL data pipeline with idempotent ingestion, data validation, and Parquet transformation">
+<title>Project energy-consumption-monitoring: End-to-end Python and PostgreSQL data pipeline with idempotent ingestion, data validation, and Parquet transformation</title>
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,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) format('woff2');}
+text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .pr-sq, .pr-tag { animation: prPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+    @keyframes prPop {
+      0% { opacity: 0; transform: scale(0.4); }
+      6% { opacity: 1; transform: scale(1.06); }
+      10% { opacity: 1; transform: scale(1); }
+      83% { opacity: 1; transform: scale(1); }
+      90%, 100% { opacity: 0; transform: scale(0.45); }
+    }
+    .pr-fade { animation: prFade 12s ease-out infinite both; }
+    @keyframes prFade {
+      0% { opacity: 0; transform: translateY(4px); }
+      8% { opacity: 1; transform: translateY(0); }
+      83% { opacity: 1; transform: translateY(0); }
+      90%, 100% { opacity: 0; transform: translateY(0); }
+    }
+  
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<rect x="0.75" y="0.75" width="628.5" height="234.5" rx="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+
+    <!-- Top accent bar -->
+    <rect x="32" y="28" width="12" height="12" rx="3" fill="#E1141A"/>
+    <text class="pr-fade" x="54" y="40" font-size="16" font-weight="700" fill="#1E0B0C" style="animation-delay:0s">energy-consumption-monitoring</text>
+
+    <!-- Activity squares & external arrow -->
+    <rect class="pr-sq" x="514" y="30" width="10" height="10" rx="2.5" fill="#F7C6BF" style="transform-origin:519px 35px;animation-delay:0s"/><rect class="pr-sq" x="528" y="30" width="10" height="10" rx="2.5" fill="#F08A80" style="transform-origin:533px 35px;animation-delay:0.09s"/><rect class="pr-sq" x="542" y="30" width="10" height="10" rx="2.5" fill="#E1141A" style="transform-origin:547px 35px;animation-delay:0.18s"/><rect class="pr-sq" x="556" y="30" width="10" height="10" rx="2.5" fill="#9A0B10" style="transform-origin:561px 35px;animation-delay:0.27s"/>
+    <g transform="translate(580, 27)" fill="none" stroke="#7A5E5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 13 13 5"/>
+      <path d="M6.5 5H13v6.5"/>
+    </g>
+
+    <line x1="32" y1="58" x2="598" y2="58" stroke="#EAD3CC" stroke-width="1"/>
+
+    <!-- Description -->
+    <text class="pr-fade" x="32" y="88" font-size="13.5" font-weight="400" fill="#7A5E5A" style="animation-delay:0.2s">End-to-end Python and PostgreSQL data pipeline with idempotent</text>
+<text class="pr-fade" x="32" y="110" font-size="13.5" font-weight="400" fill="#7A5E5A" style="animation-delay:0.3s">ingestion, data validation, and Parquet transformation</text>
+
+    <!-- Bottom divider -->
+    <line x1="32" y1="166" x2="598" y2="166" stroke="#EAD3CC" stroke-width="1"/>
+
+    <!-- Language dot & tags -->
+    <g class="pr-fade" style="animation-delay:0.38s">
+      <rect x="32" y="188" width="11" height="11" rx="2.5" fill="#E1141A"/>
+      <text x="50" y="198" font-size="12.5" font-weight="700" fill="#1E0B0C">Python</text>
+    </g>
+    <g class="pr-tag" style="transform-origin:145.5px 194px;animation-delay:0.45s">
+        <rect x="116" y="182" width="59" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="145.5" y="198" font-size="11" font-weight="700" fill="#7A5E5A" text-anchor="middle">Python</text>
+      </g>
+<g class="pr-tag" style="transform-origin:246.5px 194px;animation-delay:0.54s">
+        <rect x="183" y="182" width="127" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="246.5" y="198" font-size="11" font-weight="700" fill="#7A5E5A" text-anchor="middle">Data Engineering</text>
+      </g>
+<g class="pr-tag" style="transform-origin:337px 194px;animation-delay:0.63s">
+        <rect x="318" y="182" width="38" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="337" y="198" font-size="11" font-weight="700" fill="#7A5E5A" text-anchor="middle">ETL</text>
+      </g>
+<g class="pr-tag" style="transform-origin:407px 194px;animation-delay:0.72s">
+        <rect x="364" y="182" width="86" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="407" y="198" font-size="11" font-weight="700" fill="#7A5E5A" text-anchor="middle">PostgreSQL</text>
+      </g>
+  
+</svg>

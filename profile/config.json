@@ -1,0 +1,119 @@
+{
+  "username": "rafaellaurentino",
+  "name": "RAFAEL",
+  "role": "Junior Data Engineer & Python Automation Developer building scalable ETL pipelines and open-source tools.",
+  "location": "Goiana, Brazil",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "Building the Energy Consumption Monitoring Pipeline with Python, PostgreSQL, and Docker",
+      "date": "Now"
+    },
+    {
+      "message": "Studying AWS Cloud Practitioner (CLF-C02), dbt, and Apache Airflow",
+      "date": "2026"
+    },
+    {
+      "message": "Shipped the Olist E-Commerce Analytics ETL pipeline with Parquet and DuckDB",
+      "date": "2026"
+    },
+    {
+      "message": "Started coding and building industrial & data automations in Python and SQL (2025)",
+      "date": "2025"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "SQL", "icon": "sql" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "DuckDB", "icon": "duckdb" },
+    { "name": "Pandas", "icon": "pandas" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "AWS", "icon": "aws" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "Apache Airflow", "icon": "apacheairflow" },
+    { "name": "dbt", "icon": "dbt" },
+    { "name": "SQLAlchemy", "icon": "sqlalchemy" },
+    { "name": "Flutter", "icon": "flutter" },
+    { "name": "Dart", "icon": "dart" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Bash", "icon": "gnubash" }
+  ],
+  "projects": [
+    {
+      "name": "energy-consumption-monitoring",
+      "url": "https://github.com/rafaellaurentino/energy-consumption-monitoring",
+      "description": "End-to-end Python and PostgreSQL data pipeline with idempotent ingestion, data validation, and Parquet transformation",
+      "language": "Python",
+      "tags": ["Python", "Data Engineering", "ETL", "PostgreSQL"]
+    },
+    {
+      "name": "project-02-olist",
+      "url": "https://github.com/rafaellaurentino/project-02-olist",
+      "description": "Brazilian e-commerce analytics pipeline converting Olist datasets to Parquet and loading 99k+ records into PostgreSQL and DuckDB",
+      "language": "Python",
+      "tags": ["Python", "DuckDB", "Docker", "Analytics"]
+    },
+    {
+      "name": "ghost-kitchen-optimizer",
+      "url": "https://github.com/rafaellaurentino/ghost-kitchen-optimizer",
+      "description": "SQL and Python data analysis case study diagnosing order preparation bottlenecks in PostgreSQL",
+      "language": "SQL",
+      "tags": ["SQL", "PostgreSQL", "Data Analysis"]
+    },
+    {
+      "name": "tymivo",
+      "url": "https://github.com/rafaellaurentino/tymivo",
+      "description": "Cross-platform Pomodoro and focus mobile application built with Flutter and Supabase under Laurentino Labs",
+      "language": "Dart",
+      "tags": ["Dart", "Flutter", "Supabase", "Mobile"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@rafael.laurentinodev",
+      "url": "https://www.instagram.com/rafael.laurentinodev?gwpx=MW12emp2b2kwZHh3",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "rafaellaurentino",
+      "url": "https://github.com/rafaellaurentino",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "rafaellaurentinodasilva",
+      "url": "https://www.linkedin.com/in/rafaellaurentinodasilva/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "rafaellaurentino410@gmail.com",
+      "url": "mailto:rafaellaurentino410@gmail.com",
+      "icon": "email"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  },
+  "footer": {
+    "command": "git push origin main",
+    "status": "Everything up-to-date"
+  }
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="236" viewBox="0 0 630 236" role="img" aria-label="Project project-02-olist: Brazilian e-commerce analytics pipeline converting Olist datasets to Parquet and loading 99k+ records into PostgreSQL and DuckDB">
+<title>Project project-02-olist: Brazilian e-commerce analytics pipeline converting Olist datasets to Parquet and loading 99k+ records into PostgreSQL and DuckDB</title>
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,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) format('woff2');}
+text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .pr-sq, .pr-tag { animation: prPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+    @keyframes prPop {
+      0% { opacity: 0; transform: scale(0.4); }
+      6% { opacity: 1; transform: scale(1.06); }
+      10% { opacity: 1; transform: scale(1); }
+      83% { opacity: 1; transform: scale(1); }
+      90%, 100% { opacity: 0; transform: scale(0.45); }
+    }
+    .pr-fade { animation: prFade 12s ease-out infinite both; }
+    @keyframes prFade {
+      0% { opacity: 0; transform: translateY(4px); }
+      8% { opacity: 1; transform: translateY(0); }
+      83% { opacity: 1; transform: translateY(0); }
+      90%, 100% { opacity: 0; transform: translateY(0); }
+    }
+  
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<rect x="0.75" y="0.75" width="628.5" height="234.5" rx="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5"/>
+
+    <!-- Top accent bar -->
+    <rect x="32" y="28" width="12" height="12" rx="3" fill="#FF5A5E"/>
+    <text class="pr-fade" x="54" y="40" font-size="16" font-weight="700" fill="#FBF3EC" style="animation-delay:0.22s">project-02-olist</text>
+
+    <!-- Activity squares & external arrow -->
+    <rect class="pr-sq" x="514" y="30" width="10" height="10" rx="2.5" fill="#5A0D12" style="transform-origin:519px 35px;animation-delay:0.22s"/><rect class="pr-sq" x="528" y="30" width="10" height="10" rx="2.5" fill="#9A1218" style="transform-origin:533px 35px;animation-delay:0.31s"/><rect class="pr-sq" x="542" y="30" width="10" height="10" rx="2.5" fill="#E1141A" style="transform-origin:547px 35px;animation-delay:0.4s"/><rect class="pr-sq" x="556" y="30" width="10" height="10" rx="2.5" fill="#FF5A5E" style="transform-origin:561px 35px;animation-delay:0.49s"/>
+    <g transform="translate(580, 27)" fill="none" stroke="#A98F8B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 13 13 5"/>
+      <path d="M6.5 5H13v6.5"/>
+    </g>
+
+    <line x1="32" y1="58" x2="598" y2="58" stroke="#2E1A1C" stroke-width="1"/>
+
+    <!-- Description -->
+    <text class="pr-fade" x="32" y="88" font-size="13.5" font-weight="400" fill="#A98F8B" style="animation-delay:0.42s">Brazilian e-commerce analytics pipeline converting Olist</text>
+<text class="pr-fade" x="32" y="110" font-size="13.5" font-weight="400" fill="#A98F8B" style="animation-delay:0.52s">datasets to Parquet and loading 99k+ records into PostgreSQL</text>
+<text class="pr-fade" x="32" y="132" font-size="13.5" font-weight="400" fill="#A98F8B" style="animation-delay:0.62s">and DuckDB</text>
+
+    <!-- Bottom divider -->
+    <line x1="32" y1="166" x2="598" y2="166" stroke="#2E1A1C" stroke-width="1"/>
+
+    <!-- Language dot & tags -->
+    <g class="pr-fade" style="animation-delay:0.6s">
+      <rect x="32" y="188" width="11" height="11" rx="2.5" fill="#FF5A5E"/>
+      <text x="50" y="198" font-size="12.5" font-weight="700" fill="#FBF3EC">Python</text>
+    </g>
+    <g class="pr-tag" style="transform-origin:145.5px 194px;animation-delay:0.67s">
+        <rect x="116" y="182" width="59" height="24" rx="5" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+        <text x="145.5" y="198" font-size="11" font-weight="700" fill="#A98F8B" text-anchor="middle">Python</text>
+      </g>
+<g class="pr-tag" style="transform-origin:212.5px 194px;animation-delay:0.76s">
+        <rect x="183" y="182" width="59" height="24" rx="5" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+        <text x="212.5" y="198" font-size="11" font-weight="700" fill="#A98F8B" text-anchor="middle">DuckDB</text>
+      </g>
+<g class="pr-tag" style="transform-origin:279.5px 194px;animation-delay:0.85s">
+        <rect x="250" y="182" width="59" height="24" rx="5" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+        <text x="279.5" y="198" font-size="11" font-weight="700" fill="#A98F8B" text-anchor="middle">Docker</text>
+      </g>
+<g class="pr-tag" style="transform-origin:356.5px 194px;animation-delay:0.94s">
+        <rect x="317" y="182" width="79" height="24" rx="5" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+        <text x="356.5" y="198" font-size="11" font-weight="700" fill="#A98F8B" text-anchor="middle">Analytics</text>
+      </g>
+  
+</svg>
