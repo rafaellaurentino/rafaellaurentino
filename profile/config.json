@@ -38,22 +38,22 @@
   ],
   "projects": [
     {
-      "name": "energy-consumption-monitoring",
+      "name": "energy-consumption-monitoring-pipeline",
       "category": "DATA ENGINEERING · ETL",
       "status": "PUBLIC",
-      "url": "https://github.com/rafaellaurentino/energy-consumption-monitoring",
+      "url": "https://github.com/rafaellaurentino/energy-consumption-monitoring-pipeline",
       "description": "End-to-end Python and PostgreSQL data pipeline with idempotent ingestion, data validation, and Parquet transformation",
       "language": "Python",
       "tags": ["Python", "Data Engineering", "ETL", "PostgreSQL"]
     },
     {
-      "name": "project-02-olist",
-      "category": "ANALYTICS · PIPELINE",
+      "name": "data-engineering-journey",
+      "category": "ANALYTICS · JOURNEY",
       "status": "PUBLIC",
-      "url": "https://github.com/rafaellaurentino/project-02-olist",
-      "description": "Brazilian e-commerce analytics pipeline converting Olist datasets to Parquet and loading 99k+ records into PostgreSQL and DuckDB",
+      "url": "https://github.com/rafaellaurentino/data-engineering-journey",
+      "description": "Portfolio of data engineering projects and ETL pipelines built with Python, Parquet, PostgreSQL, DuckDB, and Docker",
       "language": "Python",
-      "tags": ["Python", "DuckDB", "Docker", "Analytics"]
+      "tags": ["Python", "DuckDB", "Docker", "ETL"]
     },
     {
       "name": "ghost-kitchen-optimizer",
@@ -65,13 +65,13 @@
       "tags": ["SQL", "PostgreSQL", "Data Analysis"]
     },
     {
-      "name": "tymivo",
-      "category": "MOBILE · PRODUCTIVITY",
+      "name": "delivery-database-system",
+      "category": "DATABASE · PL/PGSQL",
       "status": "PUBLIC",
-      "url": "https://github.com/rafaellaurentino/tymivo",
-      "description": "Cross-platform Pomodoro and focus mobile application built with Flutter and Supabase under Laurentino Labs",
-      "language": "Dart",
-      "tags": ["Dart", "Flutter", "Supabase", "Mobile"]
+      "url": "https://github.com/rafaellaurentino/delivery-database-system",
+      "description": "Automated food delivery database system in PostgreSQL with PL/pgSQL triggers for inventory, age checks, and audit logging",
+      "language": "SQL",
+      "tags": ["PostgreSQL", "PL/pgSQL", "Triggers", "Audit"]
     }
   ],
   "building": [
