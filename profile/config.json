@@ -6,7 +6,7 @@
   "avatar": "profile/avatar.jpg",
   "about": [
     {
-      "message": "Building the Energy Consumption Monitoring Pipeline with Python, PostgreSQL, and Docker",
+      "message": "Building urban-pulse: air quality, weather & health alerts via Open-Meteo, OpenAQ & SQL",
       "date": "Now"
     },
     {
@@ -35,7 +35,7 @@
     { "name": "Apache Airflow", "icon": "apacheairflow" },
     { "name": "dbt", "icon": "dbt" },
     { "name": "SQLAlchemy", "icon": "sqlalchemy" },
-    { "name": "Flutter", "icon": "flutter" },
+    { "name": "Databricks", "icon": "databricks" },
     { "name": "Dart", "icon": "dart" },
     { "name": "JavaScript", "icon": "javascript" },
     { "name": "Bash", "icon": "gnubash" }
