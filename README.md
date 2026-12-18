@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img alt="Tech Stack: Python, SQL, PostgreSQL, DuckDB, Pandas, Docker, AWS, Git, Linux, Apache Airflow, dbt, SQLAlchemy, Flutter, Dart, JavaScript, Bash" src="profile/cards/stack-light.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img alt="Tech Stack: Python, SQL, PostgreSQL, DuckDB, Pandas, Docker, AWS, Git, Linux, Apache Airflow, dbt, SQLAlchemy, Databricks, Dart, JavaScript, Bash" src="profile/cards/stack-light.svg" width="100%"></picture>
 </p>
 
 <p align="center">
