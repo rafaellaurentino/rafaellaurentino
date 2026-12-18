@@ -10,16 +10,12 @@
       "date": "Now"
     },
     {
+      "message": "Shipped the Energy Consumption Monitoring Pipeline with Python, PostgreSQL, and Docker",
+      "date": "Dec 2026"
+    },
+    {
       "message": "Studying AWS Cloud Practitioner (CLF-C02), dbt, and Apache Airflow",
-      "date": "2026"
-    },
-    {
-      "message": "Shipped the Olist E-Commerce Analytics ETL pipeline with Parquet and DuckDB",
-      "date": "2026"
-    },
-    {
-      "message": "Started coding and building industrial & data automations in Python and SQL (2025)",
-      "date": "2025"
+      "date": "Nov 2026"
     }
   ],
   "stack": [
@@ -43,6 +39,8 @@
   "projects": [
     {
       "name": "energy-consumption-monitoring",
+      "category": "DATA ENGINEERING · ETL",
+      "status": "PUBLIC",
       "url": "https://github.com/rafaellaurentino/energy-consumption-monitoring",
       "description": "End-to-end Python and PostgreSQL data pipeline with idempotent ingestion, data validation, and Parquet transformation",
       "language": "Python",
@@ -50,6 +48,8 @@
     },
     {
       "name": "project-02-olist",
+      "category": "ANALYTICS · PIPELINE",
+      "status": "PUBLIC",
       "url": "https://github.com/rafaellaurentino/project-02-olist",
       "description": "Brazilian e-commerce analytics pipeline converting Olist datasets to Parquet and loading 99k+ records into PostgreSQL and DuckDB",
       "language": "Python",
@@ -57,6 +57,8 @@
     },
     {
       "name": "ghost-kitchen-optimizer",
+      "category": "DATA ANALYSIS · SQL",
+      "status": "PUBLIC",
       "url": "https://github.com/rafaellaurentino/ghost-kitchen-optimizer",
       "description": "SQL and Python data analysis case study diagnosing order preparation bottlenecks in PostgreSQL",
       "language": "SQL",
@@ -64,10 +66,23 @@
     },
     {
       "name": "tymivo",
+      "category": "MOBILE · PRODUCTIVITY",
+      "status": "PUBLIC",
       "url": "https://github.com/rafaellaurentino/tymivo",
       "description": "Cross-platform Pomodoro and focus mobile application built with Flutter and Supabase under Laurentino Labs",
       "language": "Dart",
       "tags": ["Dart", "Flutter", "Supabase", "Mobile"]
+    }
+  ],
+  "building": [
+    {
+      "name": "urban-pulse",
+      "category": "DATA ENGINEERING · TIME SERIES",
+      "status": "IN PROGRESS",
+      "url": "https://github.com/rafaellaurentino/urban-pulse",
+      "description": "Air quality, weather, and urban health alerts pipeline ingesting hourly Open-Meteo and OpenAQ data across multiple cities, using SQL window functions to detect heatwaves, humidity drops, and PM2.5 spikes.",
+      "language": "Python",
+      "tags": ["Python", "SQL", "Open-Meteo", "OpenAQ", "Window Functions"]
     }
   ],
   "links": [

@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   renderAboutCard,
+  renderContributions3DCard,
   renderFooterCard,
   renderHeaderCard,
   renderLanguagesCard,
@@ -12,6 +13,7 @@ import {
   renderStackCard,
   renderStatsCard,
   renderStreakCard,
+  renderTerminalHeaderCard,
 } from './lib/cards.mjs';
 import { buildPortraitMatrix } from './lib/portrait.mjs';
 import { buildSampleData } from './lib/sample-data.mjs';
@@ -98,11 +100,19 @@ function buildReadme(config, data) {
     )}\n</p>`
   );
 
-  // 6. Streak
+  // 6. Streak + 3D Contributions Skyline
   lines.push(
     `<p align="center">\n  ${pictureTag(
       'streak',
       `GitHub Contribution Streak for ${config.username}${sampleNote}`,
+      '100%'
+    )}\n</p>`
+  );
+
+  lines.push(
+    `<p align="center">\n  ${pictureTag(
+      'contributions-3d',
+      `3D Contribution Skyline for ${config.username}${sampleNote}`,
       '100%'
     )}\n</p>`
   );
@@ -130,6 +140,45 @@ function buildReadme(config, data) {
       )
       .join('&nbsp;');
     lines.push(`<p align="center">\n  ${rendered}\n</p>`);
+  }
+
+  // 7b. In Progress / Building section
+  const building = config.building || [];
+  if (building.length > 0) {
+    lines.push(
+      `<p align="center">\n  ${pictureTag(
+        'building-header',
+        `In Progress (${building.length} project${building.length === 1 ? '' : 's'})`,
+        '100%'
+      )}\n</p>`
+    );
+
+    if (building.length === 1) {
+      const b = building[0];
+      lines.push(
+        `<p align="center">\n  ${linkedPictureTag(
+          b.url,
+          'building-0',
+          `${b.name} (in progress): ${b.description}`,
+          '100%'
+        )}\n</p>`
+      );
+    } else {
+      for (let i = 0; i < building.length; i += 2) {
+        const pair = building.slice(i, i + 2);
+        const rendered = pair
+          .map((proj, offset) =>
+            linkedPictureTag(
+              proj.url,
+              `building-${i + offset}`,
+              `${proj.name} (in progress): ${proj.description}`,
+              '49%'
+            )
+          )
+          .join('&nbsp;');
+        lines.push(`<p align="center">\n  ${rendered}\n</p>`);
+      }
+    }
   }
 
   // 8. Links (23% each, wrapped in links)
@@ -192,9 +241,37 @@ async function main() {
       ['stats', await renderStatsCard({ config, theme, mode, data })],
       ['languages', await renderLanguagesCard({ theme, mode, data })],
       ['streak', await renderStreakCard({ theme, mode, data })],
-      ['projects-header', await renderProjectsHeaderCard({ config, theme })],
+      ['contributions-3d', await renderContributions3DCard({ theme, mode, data })],
+      ['projects-header', await renderProjectsHeaderCard({ config, theme, mode })],
       ['footer', await renderFooterCard({ config, theme, mode })],
     ];
+
+    const building = config.building || [];
+    if (building.length > 0) {
+      outputs.push([
+        'building-header',
+        await renderTerminalHeaderCard({
+          config,
+          theme,
+          mode,
+          indexLabel: '02',
+          command: 'git checkout in-progress',
+          rightLabel: 'BUILDING',
+        }),
+      ]);
+      for (let i = 0; i < building.length; i++) {
+        outputs.push([
+          `building-${i}`,
+          await renderProjectCard({
+            project: building[i],
+            index: i,
+            theme,
+            mode,
+            fullWidth: building.length === 1,
+          }),
+        ]);
+      }
+    }
 
     for (let i = 0; i < (config.projects || []).length; i++) {
       outputs.push([

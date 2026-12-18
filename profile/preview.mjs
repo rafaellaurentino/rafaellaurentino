@@ -32,6 +32,15 @@ function renderReadmeStack(config, mode) {
     );
   }
 
+  const building = config.building || [];
+  const buildingRows =
+    building.length === 0
+      ? ''
+      : `<div class="row">${img('building-header', 'In Progress', '100%')}</div>` +
+        (building.length === 1
+          ? `<div class="row">${linked(building[0].url, 'building-0', building[0].name, '100%')}</div>`
+          : `<div class="row pair">${building.map((b, idx) => linked(b.url, `building-${idx}`, b.name, '49%')).join('')}</div>`);
+
   const links = config.links || [];
   const linksRow = `<div class="row links">${links
     .map((l, idx) => linked(l.url, `link-${idx}`, l.label, '23.5%'))
@@ -52,8 +61,10 @@ function renderReadmeStack(config, mode) {
           ${img('languages', 'Top Languages', '49%')}
         </div>
         <div class="row">${img('streak', 'Contribution Streak', '100%')}</div>
+        <div class="row">${img('contributions-3d', '3D Contribution Skyline', '100%')}</div>
         <div class="row">${img('projects-header', 'Selected Projects', '100%')}</div>
         ${projectRows.join('\n')}
+        ${buildingRows}
         ${linksRow}
         <div class="row">${img('footer', 'Footer', '100%')}</div>
       </div>

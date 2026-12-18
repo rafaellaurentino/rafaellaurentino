@@ -953,91 +953,329 @@ export async function renderStreakCard({ theme, mode, data }) {
 }
 
 /**
- * 7a. PROJECTS HEADING CARD (1280 x 80, full width)
+ * 6b. 3D ISOMETRIC CONTRIBUTIONS CARD (1280 x 476, full width)
+ * Full year contribution calendar rendered as shaded 3D isometric pillars
+ * whose height represents daily contribution count, with active days,
+ * longest streak, and average per active day.
  */
-export async function renderProjectsHeaderCard({ config, theme }) {
+export async function renderContributions3DCard({ theme, mode, data }) {
   const width = 1280;
-  const height = 80;
-  const count = (config.projects || []).length;
+  const height = 476;
+  const weeks = (data.calendar?.weeks || []).slice(-53);
+  const allDays = weeks.flat();
+  const activeDays = allDays.filter((d) => (d.count ?? 0) > 0).length;
+  const totalContribs = data.calendar?.totalContributions ?? allDays.reduce((s, d) => s + (d.count ?? 0), 0);
+  const avgActive = activeDays > 0 ? (totalContribs / activeDays).toFixed(1) : '0.0';
+  const longestLen = data.streaks?.longest?.length ?? 0;
+  const maxCount = Math.max(1, ...allDays.map((d) => d.count ?? 0));
 
-  const stripCount = 14;
-  const stripSq = 11;
-  const stripGap = 4;
-  const stripRight = 1146;
-  const stripStart = stripRight - stripCount * (stripSq + stripGap);
+  const accent = mode === 'dark' ? theme.squares[4] : theme.squares[3];
+  const subtleEmpty = mode === 'dark' ? '#1E1112' : '#EFE1DC';
+  const baseStroke = mode === 'dark' ? '#2A1618' : '#E5CFC8';
 
-  const stripSquares = Array.from({ length: stripCount }, (_, i) => {
-    const x = fmt(stripStart + i * (stripSq + stripGap));
-    const y = 34;
-    const cx = fmt(x + stripSq / 2);
-    const cy = fmt(y + stripSq / 2);
-    const level = i < 3 ? 1 : i < 7 ? 2 : i < 11 ? 3 : 4;
-    return `<rect class="ph-sq" x="${x}" y="${y}" width="${stripSq}" height="${stripSq}" rx="2.5" fill="${theme.squares[level]}" style="transform-origin:${cx}px ${cy}px;animation-delay:${fmt(i * 0.06)}s"/>`;
-  }).join('');
+  // Isometric basis vectors
+  const uX = 18.2;
+  const uY = 3.2;
+  const vX = -19.2;
+  const vY = 10.6;
+  const g = 0.8;
+  const originX = 214;
+  const originY = 212;
+  const maxH = 74;
+
+  const pt = (x, y) => `${fmt(x)},${fmt(y)}`;
+
+  // Build shaded 3-face colors per contribution level (1..4)
+  const faceColors =
+    mode === 'dark'
+      ? {
+          1: { top: '#8B1A20', left: '#5E1015', right: '#3E0A0E' },
+          2: { top: '#C41E25', left: '#8E1218', right: '#5E0C10' },
+          3: { top: '#F03D42', left: '#B8161C', right: '#7D0F14' },
+          4: { top: '#FF8689', left: '#E1141A', right: '#9A0B10' },
+        }
+      : {
+          1: { top: '#F9D1CB', left: '#EBB0A7', right: '#D9948A' },
+          2: { top: '#F49D94', left: '#DE786E', right: '#BF5B52' },
+          3: { top: '#EA3238', left: '#C41016', right: '#910B10' },
+          4: { top: '#A80E14', left: '#7D080D', right: '#540407' },
+        };
+
+  // Painter's order: draw back-to-front
+  const tiles = [];
+  weeks.forEach((week, col) => {
+    week.forEach((day) => {
+      const row = day.weekday ?? 0;
+      tiles.push({ col, row, day });
+    });
+  });
+  tiles.sort((a, b) => a.row - b.row || a.col - b.col);
+
+  const barsSvg = [];
+  for (const { col, row, day } of tiles) {
+    const ox = originX + col * uX + row * vX;
+    const oy = originY + col * uY + row * vY;
+
+    const p0x = ox;
+    const p0y = oy;
+    const p1x = ox + uX * g;
+    const p1y = oy + uY * g;
+    const p2x = ox + uX * g + vX * g;
+    const p2y = oy + uY * g + vY * g;
+    const p3x = ox + vX * g;
+    const p3y = oy + vY * g;
+
+    const count = day.count ?? 0;
+    const basePoly = `<polygon points="${pt(p0x, p0y)} ${pt(p1x, p1y)} ${pt(p2x, p2y)} ${pt(p3x, p3y)}" fill="${subtleEmpty}" stroke="${baseStroke}" stroke-width="0.6"/>`;
+
+    if (count <= 0) {
+      barsSvg.push(basePoly);
+      continue;
+    }
+
+    // Smooth height scale: blends linear and sqrt so peaks stand out while small days remain clearly 3D
+    const norm = Math.pow(count / maxCount, 0.72);
+    const h = Math.max(8, Math.round(norm * maxH));
+    const lvl = Math.max(1, Math.min(4, day.level ?? 1));
+    const fc = faceColors[lvl];
+    const delay = fmt(col * 0.032 + row * 0.045);
+
+    barsSvg.push(
+      basePoly +
+        `<g class="iso-bar" style="animation-delay:${delay}s">` +
+        `<polygon points="${pt(p3x, p3y)} ${pt(p2x, p2y)} ${pt(p2x, p2y - h)} ${pt(p3x, p3y - h)}" fill="${fc.left}"/>` +
+        `<polygon points="${pt(p2x, p2y)} ${pt(p1x, p1y)} ${pt(p1x, p1y - h)} ${pt(p2x, p2y - h)}" fill="${fc.right}"/>` +
+        `<polygon points="${pt(p0x, p0y - h)} ${pt(p1x, p1y - h)} ${pt(p2x, p2y - h)} ${pt(p3x, p3y - h)}" fill="${fc.top}"/>` +
+        `</g>`
+    );
+  }
+
+  // Month labels along front-bottom edge (row = 7)
+  const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthLabels = [];
+  let lastMonth = -1;
+  let lastCol = -10;
+  weeks.forEach((week, col) => {
+    const first = week[0];
+    if (!first) return;
+    const m = Number(first.date.slice(5, 7)) - 1;
+    if (m !== lastMonth && col - lastCol >= 3) {
+      const lx = fmt(originX + col * uX + 7.2 * vX);
+      const ly = fmt(originY + col * uY + 7.2 * vY + 12);
+      monthLabels.push(
+        `<text x="${lx}" y="${ly}" font-size="11" font-weight="400" fill="${theme.secondary}">${MONTH_NAMES[m]}</text>`
+      );
+      lastMonth = m;
+      lastCol = col;
+    }
+  });
+
+  // Weekday labels along left edge (col = -1.8)
+  const weekdayLabels = [
+    { row: 1, label: 'Mon' },
+    { row: 3, label: 'Wed' },
+    { row: 5, label: 'Fri' },
+  ]
+    .map(({ row, label }) => {
+      const lx = fmt(originX + -1.8 * uX + (row + 0.5) * vX);
+      const ly = fmt(originY + -1.8 * uY + (row + 0.5) * vY + 4);
+      return `<text x="${lx}" y="${ly}" font-size="10.5" font-weight="400" fill="${theme.secondary}" text-anchor="end">${label}</text>`;
+    })
+    .join('');
+
+  // Mini 3D height legend
+  const legendHeights = [5, 10, 16, 23];
+  const legendBars = legendHeights
+    .map((lh, i) => {
+      const lx = 1094 + i * 16;
+      const fill = theme.squares[i + 1];
+      return `<rect x="${lx}" y="${95 - lh}" width="11" height="${lh}" rx="2" fill="${fill}"/>`;
+    })
+    .join('');
 
   const extraCss = `
-    .ph-sq { animation: phPop 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
-    @keyframes phPop {
-      0% { opacity: 0; transform: scale(0.35); }
-      7% { opacity: 1; transform: scale(1.08); }
-      11% { opacity: 1; transform: scale(1); }
-      82% { opacity: 1; transform: scale(1); }
-      90%, 100% { opacity: 0; transform: scale(0.4); }
+    .iso-bar { animation: isoRise 13s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+    @keyframes isoRise {
+      0% { opacity: 0; transform: translateY(14px); }
+      6% { opacity: 1; transform: translateY(-2px); }
+      10% { opacity: 1; transform: translateY(0); }
+      83% { opacity: 1; transform: translateY(0); }
+      91%, 100% { opacity: 0; transform: translateY(10px); }
+    }
+    .iso-stat { animation: isoFade 13s ease-out infinite both; }
+    @keyframes isoFade {
+      0%, 5% { opacity: 0; transform: translateY(4px); }
+      13%, 84% { opacity: 1; transform: translateY(0); }
+      92%, 100% { opacity: 0; transform: translateY(0); }
     }
   `;
 
+  const rightHeader = data.isSample
+    ? renderSampleBadge(1240, 34, theme)
+    : `<text x="1240" y="35" font-size="13.5" font-weight="700" fill="${theme.text}" text-anchor="end">${escapeXml(formatNumber(totalContribs))} contributions</text>`;
+
   const body = `
-    <!-- 2x2 square grid mark -->
-    <rect x="40" y="28" width="10" height="10" rx="2.5" fill="${theme.squares[3]}"/>
-    <rect x="53" y="28" width="10" height="10" rx="2.5" fill="${theme.squares[2]}"/>
-    <rect x="40" y="41" width="10" height="10" rx="2.5" fill="${theme.squares[1]}"/>
-    <rect x="53" y="41" width="10" height="10" rx="2.5" fill="${theme.squares[4]}"/>
+    <!-- Top header -->
+    ${renderMiniSquares(40, 26, theme, 3, 9, 3)}
+    <text x="86" y="35" font-size="13.5" font-weight="700" fill="${theme.text}">CONTRIBUTIONS · 3D SKYLINE</text>
+    ${rightHeader}
 
-    <text x="80" y="45" font-size="16" font-weight="700" fill="${theme.text}">SELECTED PROJECTS</text>
-    <text x="276" y="45" font-size="12.5" font-weight="400" fill="${theme.secondary}">· open-source pipelines &amp; apps</text>
+    <!-- Metrics row -->
+    <g class="iso-stat" style="animation-delay:0.2s">
+      <rect x="40" y="54" width="24" height="3.5" rx="1.5" fill="${theme.squares[2]}"/>
+      <text x="40" y="83" font-size="22" font-weight="700" fill="${theme.text}">${escapeXml(formatNumber(activeDays))}</text>
+      <text x="40" y="100" font-size="11" fill="${theme.secondary}">active days</text>
+    </g>
 
-    ${stripSquares}
-    <text x="1240" y="44" font-size="12.5" font-weight="700" fill="${theme.secondary}" text-anchor="end">${String(count).padStart(2, '0')} repos</text>
+    <g class="iso-stat" style="animation-delay:0.4s">
+      <rect x="190" y="54" width="24" height="3.5" rx="1.5" fill="${accent}"/>
+      <text x="190" y="83" font-size="22" font-weight="700" fill="${theme.text}">${longestLen} ${longestLen === 1 ? 'day' : 'days'}</text>
+      <text x="190" y="100" font-size="11" fill="${theme.secondary}">longest streak</text>
+    </g>
+
+    <g class="iso-stat" style="animation-delay:0.6s">
+      <rect x="370" y="54" width="24" height="3.5" rx="1.5" fill="${theme.squares[4]}"/>
+      <text x="370" y="83" font-size="22" font-weight="700" fill="${theme.text}">${escapeXml(avgActive)}</text>
+      <text x="370" y="100" font-size="11" fill="${theme.secondary}">avg per active day</text>
+    </g>
+
+    <!-- Height legend -->
+    <text x="1084" y="94" font-size="10.5" fill="${theme.secondary}" text-anchor="end">Less</text>
+    ${legendBars}
+    <text x="1166" y="94" font-size="10.5" fill="${theme.secondary}">More</text>
+    <text x="1240" y="110" font-size="10.5" fill="${theme.secondary}" text-anchor="end">height = contributions/day</text>
+
+    <line x1="40" y1="120" x2="1240" y2="120" stroke="${theme.border}" stroke-width="1"/>
+
+    <!-- Isometric 3D grid -->
+    <g>${barsSvg.join('')}</g>
+
+    <!-- Axis labels -->
+    ${weekdayLabels}
+    ${monthLabels.join('')}
   `;
 
   return wrapSvg({
     width,
     height,
     theme,
-    ariaLabel: `Selected Projects (${count} repositories)`,
+    ariaLabel: `3D Contribution Skyline: ${totalContribs} contributions, ${activeDays} active days, ${longestLen} day longest streak, ${avgActive} avg per active day${data.isSample ? ' (Sample data)' : ''}`,
     extraCss,
     body,
   });
 }
 
 /**
- * 7b. PROJECT CARD (630 x 236, half width)
- * Repo name, description, language dot, and tags.
+ * 7a. TERMINAL SECTION HEADER CARD (1280 x 72, full width)
  */
-export async function renderProjectCard({ project, index, theme, mode }) {
-  const width = 630;
-  const height = 236;
+export async function renderTerminalHeaderCard({
+  config,
+  theme,
+  mode,
+  indexLabel = '01',
+  command = 'ls projects/ --featured',
+  rightLabel = 'PROJECTS',
+}) {
+  const width = 1280;
+  const height = 72;
+  const accent = mode === 'dark' ? theme.squares[4] : theme.squares[3];
+  const promptText = `${config.username}@github:~$`;
+  const cmdX = Math.round(76 + promptText.length * 8.4 + 12);
+  const cursorX = Math.round(cmdX + command.length * 8.4 + 8);
+
+  const extraCss = `
+    .term-cur { animation: termBlink 1.4s steps(1, end) infinite; }
+    @keyframes termBlink {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0.15; }
+    }
+    .term-sq { animation: termPop 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+    @keyframes termPop {
+      0% { opacity: 0; transform: scale(0.4); }
+      6% { opacity: 1; transform: scale(1.08); }
+      10% { opacity: 1; transform: scale(1); }
+      83% { opacity: 1; transform: scale(1); }
+      91%, 100% { opacity: 0; transform: scale(0.4); }
+    }
+  `;
+
+  const body = `
+    <!-- Left accent bar -->
+    <rect x="20" y="20" width="5" height="32" rx="2.5" fill="${accent}"/>
+
+    <!-- Section number -->
+    <text x="40" y="42" font-size="13.5" font-weight="700" fill="${theme.secondary}">${escapeXml(indexLabel)}</text>
+
+    <!-- Terminal prompt + command + blinking square cursor -->
+    <text x="76" y="42" font-size="14" font-weight="700" fill="${accent}">${escapeXml(promptText)}</text>
+    <text x="${cmdX}" y="42" font-size="14" font-weight="700" fill="${theme.text}">${escapeXml(command)}</text>
+    <rect class="term-cur" x="${cursorX}" y="27" width="10" height="19" rx="2" fill="${accent}"/>
+
+    <!-- Right label + mini squares -->
+    <text x="1240" y="41" font-size="12" font-weight="700" fill="${theme.secondary}" text-anchor="end">${escapeXml(rightLabel)}</text>
+    <g>
+      <rect class="term-sq" x="1118" y="32" width="8" height="8" rx="2" fill="${theme.squares[1]}" style="transform-origin:1122px 36px;animation-delay:0.1s"/>
+      <rect class="term-sq" x="1130" y="32" width="8" height="8" rx="2" fill="${theme.squares[2]}" style="transform-origin:1134px 36px;animation-delay:0.18s"/>
+      <rect class="term-sq" x="1142" y="32" width="8" height="8" rx="2" fill="${theme.squares[3]}" style="transform-origin:1146px 36px;animation-delay:0.26s"/>
+    </g>
+  `;
+
+  return wrapSvg({
+    width,
+    height,
+    theme,
+    ariaLabel: `${rightLabel}: ${command}`,
+    extraCss,
+    body,
+  });
+}
+
+export async function renderProjectsHeaderCard({ config, theme, mode = 'dark' }) {
+  return renderTerminalHeaderCard({
+    config,
+    theme,
+    mode,
+    indexLabel: '01',
+    command: 'ls projects/ --featured',
+    rightLabel: 'PROJECTS',
+  });
+}
+
+/**
+ * 7b. PROJECT CARD (630 x 252 half width, or 1280 x 216 full width)
+ * Category eyebrow, status pill (PUBLIC / IN PROGRESS), repo name, description,
+ * language dot, and tag pills.
+ */
+export async function renderProjectCard({ project, index, theme, mode, fullWidth = false }) {
+  const width = fullWidth ? 1280 : 630;
+  const height = fullWidth ? 216 : 252;
   const accent = mode === 'dark' ? theme.squares[4] : theme.squares[3];
   const baseDelay = fmt((index % 2) * 0.22);
 
-  const descLines = wrapText(project.description, 62, 3);
+  const padX = fullWidth ? 36 : 32;
+  const innerRight = width - padX;
+  const descMaxChars = fullWidth ? 124 : 58;
+  const descMaxLines = fullWidth ? 2 : 3;
+
+  const category = String(project.category || (project.tags || []).slice(0, 2).join(' · ') || 'PROJECT').toUpperCase();
+  const status = String(project.status || 'PUBLIC').toUpperCase();
+  const isBuilding = status.includes('PROGRESS') || status.includes('BUILDING');
+
+  const statusColor = isBuilding ? accent : mode === 'dark' ? theme.secondary : theme.secondary;
+  const statusDot = isBuilding ? accent : mode === 'dark' ? theme.squares[3] : theme.squares[2];
+  const statusW = Math.round(status.length * 7.2 + 30);
+  const statusX = innerRight - statusW;
+
+  const descLines = wrapText(project.description, descMaxChars, descMaxLines);
   const descSvg = descLines
     .map(
       (line, i) =>
-        `<text class="pr-fade" x="32" y="${88 + i * 22}" font-size="13.5" font-weight="400" fill="${theme.secondary}" style="animation-delay:${fmt(baseDelay + 0.2 + i * 0.1)}s">${escapeXml(line)}</text>`
+        `<text class="pr-fade" x="${padX}" y="${112 + i * 22}" font-size="13.5" font-weight="400" fill="${theme.secondary}" style="animation-delay:${fmt(baseDelay + 0.22 + i * 0.1)}s">${escapeXml(line)}</text>`
     )
     .join('\n');
 
-  // Decorative 4-square activity indicator top-right
-  const actSquares = [1, 2, 3, 4]
-    .map((lvl, i) => {
-      const x = 514 + i * 14;
-      const y = 30;
-      const cx = x + 5;
-      const cy = y + 5;
-      return `<rect class="pr-sq" x="${x}" y="${y}" width="10" height="10" rx="2.5" fill="${theme.squares[lvl]}" style="transform-origin:${cx}px ${cy}px;animation-delay:${fmt(baseDelay + i * 0.09)}s"/>`;
-    })
-    .join('');
+  const dividerY = height - 66;
+  const footerTextY = height - 30;
 
   // Language square-dot + name on bottom left
   const langName = project.language || (project.tags && project.tags[0]) || 'Code';
@@ -1045,18 +1283,18 @@ export async function renderProjectCard({ project, index, theme, mode }) {
 
   // Tag pills flowing to the right of language dot
   const tags = project.tags || [];
-  let curX = 32 + langWidth + 18;
+  let curX = padX + langWidth + 20;
   const tagPills = [];
   tags.forEach((tag, i) => {
     const tStr = String(tag);
-    const pillW = Math.round(tStr.length * 6.8 + 18);
-    if (curX + pillW > 598) return;
+    const pillW = Math.round(tStr.length * 6.9 + 18);
+    if (curX + pillW > innerRight - 24) return;
     const tx = curX;
     const cx = fmt(tx + pillW / 2);
     tagPills.push(
-      `<g class="pr-tag" style="transform-origin:${cx}px 194px;animation-delay:${fmt(baseDelay + 0.45 + i * 0.09)}s">
-        <rect x="${tx}" y="182" width="${pillW}" height="24" rx="5" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
-        <text x="${cx}" y="198" font-size="11" font-weight="700" fill="${theme.secondary}" text-anchor="middle">${escapeXml(tStr)}</text>
+      `<g class="pr-tag" style="transform-origin:${cx}px ${footerTextY - 4}px;animation-delay:${fmt(baseDelay + 0.45 + i * 0.08)}s">
+        <rect x="${tx}" y="${footerTextY - 16}" width="${pillW}" height="24" rx="5" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+        <text x="${cx}" y="${footerTextY}" font-size="11" font-weight="700" fill="${theme.secondary}" text-anchor="middle">${escapeXml(tStr)}</text>
       </g>`
     );
     curX += pillW + 8;
@@ -1081,29 +1319,40 @@ export async function renderProjectCard({ project, index, theme, mode }) {
   `;
 
   const body = `
-    <!-- Top accent bar -->
-    <rect x="32" y="28" width="12" height="12" rx="3" fill="${accent}"/>
-    <text class="pr-fade" x="54" y="40" font-size="16" font-weight="700" fill="${theme.text}" style="animation-delay:${baseDelay}s">${escapeXml(project.name)}</text>
+    <!-- Subtle top accent line -->
+    <rect x="${padX}" y="0.75" width="${fullWidth ? 180 : 120}" height="3" rx="1.5" fill="${isBuilding ? accent : theme.squares[2]}" opacity="0.85"/>
 
-    <!-- Activity squares & external arrow -->
-    ${actSquares}
-    <g transform="translate(580, 27)" fill="none" stroke="${theme.secondary}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Category eyebrow -->
+    <text class="pr-fade" x="${padX}" y="38" font-size="10.5" font-weight="700" fill="${accent}" style="animation-delay:${baseDelay}s">${escapeXml(category)}</text>
+
+    <!-- Status pill -->
+    <g class="pr-fade" style="animation-delay:${fmt(baseDelay + 0.12)}s">
+      <rect x="${statusX}" y="22" width="${statusW}" height="24" rx="12" fill="${theme.squares[0]}" stroke="${isBuilding ? accent : theme.border}" stroke-width="1"/>
+      <rect x="${statusX + 10}" y="31" width="6" height="6" rx="1.5" fill="${statusDot}"/>
+      <text x="${statusX + 22}" y="38" font-size="10" font-weight="700" fill="${statusColor}">${escapeXml(status)}</text>
+    </g>
+
+    <!-- Repo title -->
+    <text class="pr-fade" x="${padX}" y="72" font-size="${fullWidth ? 22 : 18}" font-weight="700" fill="${theme.text}" style="animation-delay:${fmt(baseDelay + 0.06)}s">${escapeXml(project.name)}</text>
+
+    <!-- External arrow -->
+    <g transform="translate(${innerRight - 18}, 55)" fill="none" stroke="${theme.secondary}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 13 13 5"/>
       <path d="M6.5 5H13v6.5"/>
     </g>
 
-    <line x1="32" y1="58" x2="598" y2="58" stroke="${theme.border}" stroke-width="1"/>
+    <line x1="${padX}" y1="86" x2="${innerRight}" y2="86" stroke="${theme.border}" stroke-width="1"/>
 
     <!-- Description -->
     ${descSvg}
 
     <!-- Bottom divider -->
-    <line x1="32" y1="166" x2="598" y2="166" stroke="${theme.border}" stroke-width="1"/>
+    <line x1="${padX}" y1="${dividerY}" x2="${innerRight}" y2="${dividerY}" stroke="${theme.border}" stroke-width="1"/>
 
     <!-- Language dot & tags -->
     <g class="pr-fade" style="animation-delay:${fmt(baseDelay + 0.38)}s">
-      <rect x="32" y="188" width="11" height="11" rx="2.5" fill="${accent}"/>
-      <text x="50" y="198" font-size="12.5" font-weight="700" fill="${theme.text}">${escapeXml(langName)}</text>
+      <rect x="${padX}" y="${footerTextY - 10}" width="11" height="11" rx="2.5" fill="${accent}"/>
+      <text x="${padX + 18}" y="${footerTextY}" font-size="12.5" font-weight="700" fill="${theme.text}">${escapeXml(langName)}</text>
     </g>
     ${tagPills.join('\n')}
   `;
@@ -1112,7 +1361,7 @@ export async function renderProjectCard({ project, index, theme, mode }) {
     width,
     height,
     theme,
-    ariaLabel: `Project ${project.name}: ${project.description}`,
+    ariaLabel: `${status} project ${project.name}: ${project.description}`,
     extraCss,
     body,
   });

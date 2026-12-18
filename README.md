@@ -11,11 +11,15 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub Stats for rafaellaurentino" src="profile/cards/stats-light.svg" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Top Languages for rafaellaurentino" src="profile/cards/languages-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub Stats for rafaellaurentino (Sample data)" src="profile/cards/stats-light.svg" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Top Languages for rafaellaurentino (Sample data)" src="profile/cards/languages-light.svg" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="GitHub Contribution Streak for rafaellaurentino" src="profile/cards/streak-light.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="GitHub Contribution Streak for rafaellaurentino (Sample data)" src="profile/cards/streak-light.svg" width="100%"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-3d-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-3d-light.svg"><img alt="3D Contribution Skyline for rafaellaurentino (Sample data)" src="profile/cards/contributions-3d-light.svg" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -28,6 +32,14 @@
 
 <p align="center">
   <a href="https://github.com/rafaellaurentino/ghost-kitchen-optimizer"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img alt="ghost-kitchen-optimizer: SQL and Python data analysis case study diagnosing order preparation bottlenecks in PostgreSQL" src="profile/cards/project-2-light.svg" width="49%"></picture></a>&nbsp;<a href="https://github.com/rafaellaurentino/tymivo"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img alt="tymivo: Cross-platform Pomodoro and focus mobile application built with Flutter and Supabase under Laurentino Labs" src="profile/cards/project-3-light.svg" width="49%"></picture></a>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/building-header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/building-header-light.svg"><img alt="In Progress (1 project)" src="profile/cards/building-header-light.svg" width="100%"></picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/rafaellaurentino/urban-pulse"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/building-0-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/building-0-light.svg"><img alt="urban-pulse (in progress): Air quality, weather, and urban health alerts pipeline ingesting hourly Open-Meteo and OpenAQ data across multiple cities, using SQL window functions to detect heatwaves, humidity drops, and PM2.5 spikes." src="profile/cards/building-0-light.svg" width="100%"></picture></a>
 </p>
 
 <p align="center">
