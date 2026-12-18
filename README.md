@@ -11,15 +11,15 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub Stats for rafaellaurentino (Sample data)" src="profile/cards/stats-light.svg" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Top Languages for rafaellaurentino (Sample data)" src="profile/cards/languages-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub Stats for rafaellaurentino" src="profile/cards/stats-light.svg" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Top Languages for rafaellaurentino" src="profile/cards/languages-light.svg" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="GitHub Contribution Streak for rafaellaurentino (Sample data)" src="profile/cards/streak-light.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="GitHub Contribution Streak for rafaellaurentino" src="profile/cards/streak-light.svg" width="100%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-3d-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-3d-light.svg"><img alt="3D Contribution Skyline for rafaellaurentino (Sample data)" src="profile/cards/contributions-3d-light.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-3d-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-3d-light.svg"><img alt="3D Contribution Skyline for rafaellaurentino" src="profile/cards/contributions-3d-light.svg" width="100%"></picture>
 </p>
 
 <p align="center">
