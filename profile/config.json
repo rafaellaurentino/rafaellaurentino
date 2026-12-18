@@ -33,7 +33,7 @@
     { "name": "SQLAlchemy", "icon": "sqlalchemy" },
     { "name": "Databricks", "icon": "databricks" },
     { "name": "Dart", "icon": "dart" },
-    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Parquet", "icon": "apacheparquet" },
     { "name": "Bash", "icon": "gnubash" }
   ],
   "projects": [
